@@ -8,58 +8,120 @@
 <style>
 :root{--red:#e50920;--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--white:#fff;--muted:#aaa;--line:#303030}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;padding-bottom:86px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;padding-bottom:86px;overflow-x:hidden}
 button,input,select{font:inherit}
 button{cursor:pointer}
-header{padding:25px 18px 20px;background:linear-gradient(145deg,#26070b,#0b0b0b 72%);border-bottom:1px solid #461018}
+header{position:relative;overflow:hidden;padding:25px 18px 20px;background:linear-gradient(145deg,#26070b,#0b0b0b 72%);border-bottom:1px solid #461018}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff14 50%,transparent 70%);animation:shine 5s infinite;pointer-events:none}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:16px;background:var(--red);display:grid;place-items:center;font-size:25px;font-weight:bold;box-shadow:0 7px 25px #e5092033}
+.logo{width:48px;height:48px;border-radius:16px;background:var(--red);display:grid;place-items:center;font-size:25px;font-weight:bold;box-shadow:0 7px 25px #e5092033;animation:logoFloat 3s ease-in-out infinite}
 h1{font-size:23px;margin:0;letter-spacing:.5px}
 header p{color:#ddd;margin:5px 0 0;font-size:12px}
 main{max-width:760px;margin:auto;padding:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;transition:border-color .3s}
 .section-title{font-size:16px;font-weight:bold;margin:0 0 13px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-select,input{width:100%;background:#0c0c0c;color:white;border:1px solid #444;border-radius:12px;padding:12px;outline:none}
-select:focus,input:focus{border-color:var(--red)}
+select,input{width:100%;background:#0c0c0c;color:white;border:1px solid #444;border-radius:12px;padding:12px;outline:none;transition:border-color .25s,box-shadow .25s}
+select:focus,input:focus{border-color:var(--red);box-shadow:0 0 0 3px #e5092022}
 label{display:block;color:#ccc;font-size:12px;margin:0 0 7px}
 .field{min-width:0}
 .surah-head{text-align:center;padding:20px 12px;background:linear-gradient(135deg,#25070b,#151515);border:1px solid #55121b;border-radius:18px;margin-bottom:14px}
 .surah-head .bismillah{font-size:25px;color:#fff;margin:12px 0 0;line-height:1.9}
 .surah-head h2{font-size:23px;margin:0}
 .surah-head small{color:#ccc}
-.ayah{padding:17px 4px;border-bottom:1px solid #303030;text-align:justify;line-height:2.2;font-size:23px}
+.ayah{padding:17px 4px;border-bottom:1px solid #303030;text-align:justify;line-height:2.2;font-size:23px;transition:background .4s,box-shadow .4s}
 .ayah:last-child{border-bottom:0}
+.ayah.now-playing{background:#351016;border-radius:12px;animation:glow 1.5s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 18px #e5092066}}
 .ayah-num{display:inline-grid;place-items:center;width:29px;height:29px;border:1px solid var(--red);border-radius:50%;font-size:12px;color:#ff6675;margin:0 5px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--red);color:white;font-weight:bold}
-.btn.secondary{background:#292929;border:1px solid #444}
+.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--red);color:white;font-weight:bold;transition:transform .15s,box-shadow .2s,background .2s;box-shadow:0 6px 18px #e5092040}
+.btn:active{transform:scale(.94)}
+.btn.secondary{background:#292929;border:1px solid #444;box-shadow:none}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .player-row{display:flex;align-items:center;gap:10px}
 .play{width:52px;height:52px;border-radius:50%;font-size:20px;flex:none}
+.play.pulse{animation:playPulse 1.6s ease-in-out infinite}
+@keyframes playPulse{0%,100%{box-shadow:0 0 0 0 #e5092066}50%{box-shadow:0 0 0 12px #e5092000}}
 .now{min-width:0;flex:1}
 .now strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .now small{color:var(--muted)}
 .progress{width:100%;accent-color:var(--red);margin-top:10px}
 .list{display:grid;gap:8px}
-.surah-item{display:flex;align-items:center;gap:12px;text-align:right;width:100%;padding:12px;background:#101010;border:1px solid #303030;border-radius:13px;color:white}
-.surah-item:active{border-color:var(--red)}
+.surah-item{display:flex;align-items:center;gap:12px;text-align:right;width:100%;padding:12px;background:#101010;border:1px solid #303030;border-radius:13px;color:white;transition:transform .2s,border-color .2s,background .2s}
+.surah-item:hover{background:#161616}
+.surah-item:active{border-color:var(--red);transform:scale(.98)}
 .surah-num{width:35px;height:35px;border-radius:11px;background:#2a0c10;color:#ff7180;display:grid;place-items:center}
 .surah-info{flex:1}
 .surah-info strong{display:block}
 .surah-info small{color:var(--muted)}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#101010f5;border-top:1px solid #333;display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
-.bottom button{background:none;border:0;color:#aaa;font-size:12px;display:grid;gap:4px;justify-items:center;min-width:65px}
-.bottom button span{font-size:20px}
-.bottom button.active{color:#ff354a}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#101010f5;backdrop-filter:blur(8px);border-top:1px solid #333;display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.bottom button{background:none;border:0;color:#aaa;font-size:12px;display:grid;gap:4px;justify-items:center;min-width:65px;transition:color .3s,transform .3s}
+.bottom button span{font-size:20px;transition:filter .3s}
+.bottom button.active{color:#ff354a;transform:translateY(-3px)}
+.bottom button.active span{filter:drop-shadow(0 0 8px #ff354a)}
 .hidden{display:none!important}
 .empty{text-align:center;color:#aaa;padding:20px}
-#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:10px 16px;border-radius:20px;display:none;z-index:10;font-size:13px;white-space:nowrap}
+#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:10px 16px;border-radius:20px;display:none;z-index:10;font-size:13px;white-space:nowrap;animation:toastIn .3s ease both}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 .counter{font-size:45px;text-align:center;margin:18px;color:#fff}
-@media(min-width:600px){main{padding:22px}.ayah{font-size:26px}}
+.counter.bump{animation:bump .25s ease}
+@keyframes bump{50%{transform:scale(1.25);color:#ff354a}}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* ===== انتقال الصفحات ===== */
+main section.enter{animation:pageIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+
+/* ===== شاشة البداية ===== */
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 45%,#2a0309 0%,#090909 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s ease,transform .7s ease;cursor:pointer}
+#intro.gone{opacity:0;transform:scale(1.08);pointer-events:none}
+.stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.stars i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:0;animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite;box-shadow:0 0 6px #ff3b4f}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(110vh);opacity:0}}
+.ring{position:relative;width:170px;height:170px;display:grid;place-items:center;animation:ringIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:var(--red);border-right-color:#ff6675;animation:spin 1.6s linear infinite}
+.ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed #e5092080;animation:spin 9s linear infinite reverse}
+.ring-core{position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle,#e50920 0%,#7a0612 70%);box-shadow:0 0 60px #e5092088;animation:pulse 2s ease-in-out infinite}
+.intro-letter{position:relative;font-size:96px;font-weight:bold;color:#fff;font-family:Georgia,serif;line-height:1;animation:letterIn 1.2s .3s cubic-bezier(.2,.8,.2,1) both;text-shadow:0 0 25px #ff3b4f}
+.intro-name{margin:34px 0 0;letter-spacing:6px;color:#eee;font-size:14px;animation:fadeUp 1s .9s both}
+.intro-sub{margin:8px 0 0;color:#888;font-size:12px;animation:fadeUp 1s 1.2s both}
+@keyframes ringIn{from{transform:scale(.3) rotate(-180deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}
+@keyframes letterIn{from{opacity:0;transform:scale(.4);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ===== وضع المصحف (قلب الصفحات) ===== */
+.book{perspective:1400px}
+.mpage{background:linear-gradient(#1a1a1a,#111);border:1px solid #3a2a2a;border-radius:8px;padding:16px 14px 12px;box-shadow:inset 0 0 40px #0009,0 10px 30px #0008;backface-visibility:hidden}
+.mpage .mhead{text-align:center;color:#ff6675;font-size:14px;border-bottom:1px solid #3a2a2a;padding-bottom:8px;margin-bottom:6px}
+.mpage .mfoot{text-align:center;color:#888;font-size:13px;border-top:1px solid #3a2a2a;padding-top:8px;margin-top:8px}
+.mpage .ayah{font-size:24px;border-bottom:1px dashed #333}
+.out-next{transform-origin:right center;animation:outNext .38s ease-in forwards}
+.out-prev{transform-origin:left center;animation:outPrev .38s ease-in forwards}
+.in-next{transform-origin:left center;animation:inNext .45s ease-out both}
+.in-prev{transform-origin:right center;animation:inPrev .45s ease-out both}
+@keyframes outNext{to{transform:perspective(1400px) rotateY(-100deg);opacity:0}}
+@keyframes outPrev{to{transform:perspective(1400px) rotateY(100deg);opacity:0}}
+@keyframes inNext{from{transform:perspective(1400px) rotateY(100deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes inPrev{from{transform:perspective(1400px) rotateY(-100deg);opacity:0}to{transform:none;opacity:1}}
+.book-nav{justify-content:space-between}
+
+@media(min-width:600px){main{padding:22px}.ayah{font-size:26px}.mpage .ayah{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
+
+<div id="intro">
+ <div class="stars" id="stars"></div>
+ <div class="ring"><div class="ring-core"></div><span class="intro-letter">F</span></div>
+ <p class="intro-name">FAROUK QURAN</p>
+ <p class="intro-sub">القرآن الكريم • اضغط للمتابعة</p>
+</div>
+
 <header>
  <div class="brand"><div class="logo">ق</div><div><h1>FAROUK QURAN</h1><p>القرآن الكريم • تلاوة وتدبّر</p></div></div>
 </header>
@@ -118,72 +180,89 @@ label{display:block;color:#ccc;font-size:12px;margin:0 0 7px}
  <button data-page="tasbihPage"><span>📿</span>المسبحة</button>
 </nav>
 <div id="toast"></div>
+
 <script>
 const API='https://api.alquran.cloud/v1';
+const PER=6;
 const $=id=>document.getElementById(id);
 let surahs=[], currentSurah=null, ayahs=[], currentIndex=0, playing=false;
+let mushaf=false, mPage=0, turning=false, swipeX=0;
 let favorites=JSON.parse(localStorage.getItem('fq_favorites')||'[]');
 let count=Number(localStorage.getItem('fq_count')||0);
 const audio=$('audio');
-function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
+
+/* ---------- شاشة البداية ---------- */
+(function intro(){
+ const box=$('stars');
+ for(let i=0;i<40;i++){
+  const s=document.createElement('i');
+  s.style.left=Math.random()*100+'%';
+  s.style.setProperty('--s',(2+Math.random()*4)+'px');
+  s.style.animationDelay=(Math.random()*3)+'s';
+  s.style.animationDuration=(2.5+Math.random()*2.5)+'s';
+  box.appendChild(s);
+ }
+ const el=$('intro');
+ const close=()=>{if(el.classList.contains('gone'))return;el.classList.add('gone');setTimeout(()=>el.remove(),750)};
+ el.onclick=close;
+ setTimeout(close,3800);
+})();
+
+/* ---------- أدوات ---------- */
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2400)}
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error('network');const j=await r.json();if(j.code!==200)throw new Error('api');return j.data}
 function reciter(){return $('reciter').value}
+function reciterName(){return $('reciter').selectedOptions[0].text}
+function setPlaying(v){playing=v;$('playBtn').textContent=v?'❚❚':'▶';$('playBtn').classList.toggle('pulse',v)}
+
 async function init(){
  $('count').textContent=count;
+ $('surahContent').addEventListener('touchstart',e=>{swipeX=e.touches[0].clientX},{passive:true});
+ $('surahContent').addEventListener('touchend',e=>{
+  if(!mushaf)return;
+  const dx=e.changedTouches[0].clientX-swipeX;
+  if(Math.abs(dx)<50)return;
+  dx<0?turnTo(mPage+1,1):turnTo(mPage-1,-1);
+ });
  try{
   surahs=await getJSON(API+'/surah');
   $('surahSelect').innerHTML=surahs.map(s=>`<option value="${s.number}">${s.number}. ${s.name} — ${s.englishName}</option>`).join('');
   renderSurahList();
   if(surahs.length) await loadSurah(1);
- }catch(e){$('surahContent').innerHTML='<div class="empty">تعذر تحميل بيانات القرآن. تحقق من اتصال الإنترنت ثم أعد فتح التطبيق.</div>';toast('تعذر الاتصال بمصدر القرآن')}
+ }catch(e){
+  $('surahContent').innerHTML='<div class="empty">تعذر تحميل بيانات القرآن. تحقق من اتصال الإنترنت ثم أعد فتح التطبيق.</div>';
+  toast('تعذر الاتصال بمصدر القرآن');
+ }
 }
+
+/* ---------- السور والعرض ---------- */
 async function loadSurah(num){
+ num=Number(num);
+ $('surahContent').innerHTML='<div class="empty">جارٍ تحميل السورة...</div>';
  try{
-  $('surahContent').innerHTML='<div class="empty">جارٍ تحميل السورة...</div>';
-  currentSurah=surahs.find(s=>s.number===Number(num));
-  ayahs=await getJSON(`${API}/surah/${num}/quran-uthmani`);
+  currentSurah=surahs.find(s=>s.number===num);
+  const data=await getJSON(`${API}/surah/${num}/quran-uthmani`);
+  ayahs=data.ayahs;
   $('surahSelect').value=num;
-  $('surahContent').innerHTML=`<div class="surah-head"><h2>${currentSurah.name}</h2><small>${currentSurah.englishName} • ${currentSurah.numberOfAyahs} آية • ${currentSurah.revelationType==='Meccan'?'مكية':'مدنية'}</small>${Number(num)!==1&&Number(num)!==9?'<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':''}</div><div id="ayahs"></div>`;
-  $('ayahs').innerHTML=ayahs.ayahs.map((a,i)=>`<div class="ayah" id="ayah-${i}">${a.text} <span class="ayah-num">${a.numberInSurah}</span></div>`).join('');
-  currentIndex=0;$('nowTitle').textContent=currentSurah.name;$('nowSubtitle').textContent='القارئ: '+$('reciter').selectedOptions[0].text;
-  $('playBtn').textContent='▶';playing=false;
- }catch(e){$('surahContent').innerHTML='<div class="empty">لم نتمكن من تحميل السورة. تحقق من الإنترنت.</div>'}
-}
-async function playAyah(index){
- if(!currentSurah||!ayahs.length)return;
- if(index<0){toast('أنت في بداية السورة');return}
- if(index>=ayahs.length){toast('انتهت السورة');playing=false;$('playBtn').textContent='▶';return}
- currentIndex=index;
- try{
-  const audioData=await getJSON(`${API}/ayah/${ayahs[index].number}/${reciter()}`);
-  audio.src=audioData.audio;await audio.play();playing=true;$('playBtn').textContent='❚❚';
-  $('nowTitle').textContent=currentSurah.name+' — الآية '+(index+1);
-  $('nowSubtitle').textContent='القارئ: '+$('reciter').selectedOptions[0].text;
-  document.querySelectorAll('.ayah').forEach(x=>x.style.background='');
-  const el=$('ayah-'+index);if(el){el.style.background='#351016';el.scrollIntoView({behavior:'smooth',block:'center'})}
- }catch(e){toast('تعذر تشغيل الصوت. تحقق من الإنترنت أو اختر قارئاً آخر.');playing=false;$('playBtn').textContent='▶'}
-}
-$('playBtn').onclick=async()=>{if(!currentSurah)return toast('اختر سورة أولاً');if(playing){audio.pause();playing=false;$('playBtn').textContent='▶'}else if(audio.src){try{await audio.play();playing=true;$('playBtn').textContent='❚❚'}catch(e){playAyah(currentIndex)}}else playAyah(currentIndex)};
-$('nextBtn').onclick=()=>playAyah(currentIndex+1);
-$('prevBtn').onclick=()=>playAyah(currentIndex-1);
-audio.onended=()=>playAyah(currentIndex+1);
-audio.ontimeupdate=()=>{if(audio.duration)$('progress').value=audio.currentTime/audio.duration*100};
-$('progress').oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$('progress').value/100};
-$('loadBtn').onclick=()=>loadSurah($('surahSelect').value);
-$('surahSelect').onchange=()=>loadSurah($('surahSelect').value);
-$('reciter').onchange=()=>{if(currentSurah){audio.pause();playing=false;$('playBtn').textContent='▶';$('nowSubtitle').textContent='القارئ: '+$('reciter').selectedOptions[0].text;toast('تم اختيار القارئ الجديد')}}; 
-function saveFav(){localStorage.setItem('fq_favorites',JSON.stringify(favorites));renderFavorites();$('favCurrent').textContent=favorites.includes(currentSurah?.number)?'★ في المفضلة':'☆ أضف للمفضلة'}
-$('favCurrent').onclick=()=>{if(!currentSurah)return;if(favorites.includes(currentSurah.number))favorites=favorites.filter(n=>n!==currentSurah.number);else favorites.push(currentSurah.number);saveFav();toast('تم تحديث المفضلة')};
-function itemHTML(s){return `<button class="surah-item" data-num="${s.number}"><span class="surah-num">${s.number}</span><span class="surah-info"><strong>${s.name}</strong><small>${s.englishName} • ${s.numberOfAyahs} آية</small></span><span>›</span></button>`}
-function bindItems(root){root.querySelectorAll('[data-num]').forEach(b=>b.onclick=()=>{showPage('homePage');loadSurah(b.dataset.num)})}
-function renderSurahList(filter=''){const list=$('surahList');list.innerHTML=surahs.filter(s=>s.name.includes(filter)||s.englishName.toLowerCase().includes(filter.toLowerCase())||String(s.number)===filter).map(itemHTML).join('')||'<div class="empty">لا توجد نتائج</div>';bindItems(list)}
-function renderFavorites(){const list=$('favorites');const chosen=surahs.filter(s=>favorites.includes(s.number));list.innerHTML=chosen.map(itemHTML).join('')||'<div class="empty">لم تضف أي سورة للمفضلة بعد.</div>';bindItems(list);if(currentSurah)$('favCurrent').textContent=favorites.includes(currentSurah.number)?'★ في المفضلة':'☆ أضف للمفضلة'}
-$('surahSearch').oninput=e=>renderSurahList(e.target.value.trim());
-function showPage(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='favPage')renderFavorites()}
-document.querySelectorAll('.bottom button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-$('countBtn').onclick=()=>{$('count').textContent=++count;localStorage.setItem('fq_count',count)};
-$('resetCount').onclick=()=>{count=0;$('count').textContent=count;localStorage.setItem('fq_count',count)};
-init();
-</script>
-</body>
-</html>
+  currentIndex=0;mPage=0;
+  $('surahContent').innerHTML=`
+   <div class="surah-head">
+    <h2>${currentSurah.name}</h2>
+    <small>${currentSurah.englishName} • ${currentSurah.numberOfAyahs} آية • ${currentSurah.revelationType==='Meccan'?'مكية':'مدنية'}</small>
+    ${num!==1&&num!==9?'<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':''}
+   </div>
+   <div class="actions"><button class="btn secondary" id="bookBtn">📖 وضع المصحف</button></div>
+   <div id="ayahs"></div>
+   <div class="actions book-nav hidden" id="bookNav">
+    <button class="btn secondary" id="pgPrev">› السابقة</button>
+    <button class="btn secondary" id="pgNext">التالية ‹</button>
+   </div>`;
+  $('bookBtn').onclick=toggleBook;
+  $('pgPrev').onclick=()=>turnTo(mPage-1,-1);
+  $('pgNext').onclick=()=>turnTo(mPage+1,1);
+  stopAudio();
+  updateNowText();
+  applyMode();
+  $('favCurrent').textContent=favorites.includes(num)?'★ في المفضلة':'☆ أضف للمفضلة';
+ }catch(e){
+  $('surahContent').innerHTML='<div class="empty">لم نتمكن من تحميل السور
