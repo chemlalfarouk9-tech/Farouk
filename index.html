@@ -35,7 +35,7 @@ label{display:block;color:#ccc;font-size:12px;margin:0 0 7px}
 @keyframes glow{to{box-shadow:0 0 18px #e5092066}}
 .ayah-num{display:inline-grid;place-items:center;width:29px;height:29px;border:1px solid var(--red);border-radius:50%;font-size:12px;color:#ff6675;margin:0 5px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--red);color:white;font-weight:bold;transition:transform .15s,box-shadow .2s,background .2s;box-shadow:0 6px 18px #e5092040}
+.btn{position:relative;overflow:hidden;border:0;border-radius:12px;padding:11px 14px;background:var(--red);color:white;font-weight:bold;transition:transform .15s,box-shadow .2s,background .2s;box-shadow:0 6px 18px #e5092040}
 .btn:active{transform:scale(.94)}
 .btn.secondary{background:#292929;border:1px solid #444;box-shadow:none}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -64,9 +64,6 @@ label{display:block;color:#ccc;font-size:12px;margin:0 0 7px}
 .empty{text-align:center;color:#aaa;padding:20px}
 #toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:10px 16px;border-radius:20px;display:none;z-index:10;font-size:13px;white-space:nowrap;animation:toastIn .3s ease both}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
-.counter{font-size:45px;text-align:center;margin:18px;color:#fff}
-.counter.bump{animation:bump .25s ease}
-@keyframes bump{50%{transform:scale(1.25);color:#ff354a}}
 @keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 
@@ -93,7 +90,7 @@ main section.enter{animation:pageIn .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes letterIn{from{opacity:0;transform:scale(.4);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-/* ===== وضع المصحف (قلب الصفحات) ===== */
+/* ===== وضع المصحف ===== */
 .book{perspective:1400px}
 .mpage{background:linear-gradient(#1a1a1a,#111);border:1px solid #3a2a2a;border-radius:8px;padding:16px 14px 12px;box-shadow:inset 0 0 40px #0009,0 10px 30px #0008;backface-visibility:hidden}
 .mpage .mhead{text-align:center;color:#ff6675;font-size:14px;border-bottom:1px solid #3a2a2a;padding-bottom:8px;margin-bottom:6px}
@@ -108,6 +105,22 @@ main section.enter{animation:pageIn .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes inNext{from{transform:perspective(1400px) rotateY(100deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes inPrev{from{transform:perspective(1400px) rotateY(-100deg);opacity:0}to{transform:none;opacity:1}}
 .book-nav{justify-content:space-between}
+
+/* ===== المسبحة: الكريات ===== */
+.beads{position:relative;width:260px;height:260px;margin:14px auto 6px}
+.bw{position:absolute;inset:0;transform:rotate(var(--r))}
+.bead{position:absolute;top:0;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4a1a22,#1a0609);box-shadow:inset 0 0 0 1px #5a1a24;transition:background .3s,box-shadow .3s}
+.bead.on{background:radial-gradient(circle at 35% 35%,#ffb3bb,#e50920);box-shadow:0 0 10px #e50920}
+.bead.pop{animation:beadPop .4s ease}
+@keyframes beadPop{0%{transform:scale(1)}40%{transform:scale(1.9)}100%{transform:scale(1)}}
+.kari{position:absolute;top:-10px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9a0,#b8860b);box-shadow:0 0 14px #ffb84d88}
+.beads .counter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:58px;margin:0;color:#fff}
+.counter.bump{animation:bump .25s ease}
+@keyframes bump{50%{transform:scale(1.2);color:#ff354a}}
+.ripple{position:absolute;width:20px;height:20px;border-radius:50%;background:#ffffff55;transform:translate(-50%,-50%) scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(5);opacity:0}}
+.ring-flash{animation:ringFlash .8s ease}
+@keyframes ringFlash{0%,100%{box-shadow:none}50%{box-shadow:0 0 40px #e5092099}}
 
 @media(min-width:600px){main{padding:22px}.ayah{font-size:26px}.mpage .ayah{font-size:27px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
@@ -167,8 +180,11 @@ main section.enter{animation:pageIn .55s cubic-bezier(.2,.8,.2,1) both}
  <section id="tasbihPage" class="hidden">
   <div class="card" style="text-align:center">
    <h3 class="section-title">📿 المسبحة الإلكترونية</h3>
-   <div class="counter" id="count">0</div>
-   <button class="btn" id="countBtn" style="min-width:150px;padding:17px">سبّح</button>
+   <div class="beads" id="beads">
+    <div class="kari"></div>
+    <div class="counter" id="count">0</div>
+   </div>
+   <button class="btn" id="countBtn" style="min-width:170px;padding:17px">سبّح</button>
    <div class="actions" style="justify-content:center"><button class="btn secondary" id="resetCount">إعادة التصفير</button></div>
   </div>
  </section>
@@ -183,16 +199,17 @@ main section.enter{animation:pageIn .55s cubic-bezier(.2,.8,.2,1) both}
 
 <script>
 const API='https://api.alquran.cloud/v1';
-const CDN='https://cdn.islamic.network/quran/audio-surah/128/';
 const PER=6;
+const BEADS=33;
 const $=id=>document.getElementById(id);
 let surahs=[], currentSurah=null, ayahs=[], currentIndex=0, playing=false;
-let mushaf=false, mPage=0, turning=false, swipeX=0, loadedKey='';
+let tracks=[], currentTrack=0, loadedKey='';
+let mushaf=false, mPage=0, turning=false, swipeX=0;
 let favorites=JSON.parse(localStorage.getItem('fq_favorites')||'[]');
 let count=Number(localStorage.getItem('fq_count')||0);
 const audio=$('audio');
 
-/* ---------- شاشة البداية: 3 ثوانٍ ثم تنتقل تلقائياً ---------- */
+/* ---------- شاشة البداية: 3 ثوانٍ ---------- */
 (function intro(){
  const box=$('stars');
  for(let i=0;i<40;i++){
@@ -221,6 +238,7 @@ function setPlaying(v){playing=v;$('playBtn').textContent=v?'❚❚':'▶';$('pl
 
 async function init(){
  $('count').textContent=count;
+ paintBeads();
  $('surahContent').addEventListener('touchstart',e=>{swipeX=e.touches[0].clientX},{passive:true});
  $('surahContent').addEventListener('touchend',e=>{
   if(!mushaf)return;
@@ -325,13 +343,12 @@ function turnTo(p,dir=1){
  },380);
 }
 
-/* ---------- التشغيل: تلاوة السورة كاملة بالقارئ المختار ---------- */
-function surahAudioURL(num){return `${CDN}${reciter()}/${num}.mp3`}
-
+/* ---------- التشغيل: السورة كاملة بصوت القارئ المختار ---------- */
 function stopAudio(){
  audio.pause();
  audio.removeAttribute('src');
  audio.load();
+ tracks=[];
  loadedKey='';
  setPlaying(false);
  $('progress').value=0;
@@ -343,15 +360,44 @@ function updateNowText(){
  $('nowSubtitle').textContent='القارئ: '+reciterName();
 }
 
-function playSurah(){
+function highlight(i,scroll){
+ currentIndex=i;
+ if(mushaf&&Math.floor(i/PER)!==mPage){mPage=Math.floor(i/PER);drawBody()}
+ document.querySelectorAll('.ayah.now-playing').forEach(x=>x.classList.remove('now-playing'));
+ const el=document.querySelector(`.ayah[data-i="${i}"]`);
+ if(el){
+  el.classList.add('now-playing');
+  if(scroll)el.scrollIntoView({behavior:'smooth',block:'center'});
+ }
+}
+
+async function playSurah(){
  if(!currentSurah)return toast('اختر سورة أولاً');
  const key=reciter()+'-'+currentSurah.number;
- audio.src=surahAudioURL(currentSurah.number);
- loadedKey=key;
+ setPlaying(false);
+ try{
+  const data=await getJSON(`${API}/surah/${currentSurah.number}/${reciter()}`);
+  tracks=data.ayahs.map(a=>a.audio).filter(Boolean);
+  if(!tracks.length)throw new Error('no audio');
+  loadedKey=key;
+  playTrack(0);
+ }catch(e){
+  toast('تعذر تحميل التلاوة. اختر قارئاً آخر أو تحقق من الإنترنت.');
+ }
+}
+
+function playTrack(i){
+ currentTrack=i;
+ audio.src=tracks[i];
  audio.play()
-  .then(()=>{setPlaying(true);updateNowText()})
+  .then(()=>{
+   setPlaying(true);
+   updateNowText();
+   $('nowTitle').textContent=currentSurah.name+' — الآية '+(i+1);
+   highlight(i,true);
+  })
   .catch(()=>{
-   toast('تعذر تحميل التلاوة. تحقق من الإنترنت أو اختر قارئاً آخر.');
+   toast('تعذر تشغيل الصوت. تحقق من الإنترنت.');
    setPlaying(false);
   });
 }
@@ -360,7 +406,7 @@ $('playBtn').onclick=()=>{
  if(!currentSurah)return toast('اختر سورة أولاً');
  if(playing){audio.pause();setPlaying(false);return}
  const key=reciter()+'-'+currentSurah.number;
- if(loadedKey===key&&audio.currentTime>0&&!audio.ended){
+ if(loadedKey===key&&tracks.length&&audio.src){
   audio.play().then(()=>setPlaying(true)).catch(()=>playSurah());
   return;
  }
@@ -374,14 +420,34 @@ async function goSurah(delta){
  await loadSurah(n);
  playSurah();
 }
-
 $('nextBtn').onclick=()=>goSurah(1);
 $('prevBtn').onclick=()=>goSurah(-1);
 
-audio.onended=()=>{setPlaying(false);toast('انتهت التلاوة')};
-audio.onerror=()=>{if(loadedKey){toast('تعذر تحميل التلاوة. تحقق من الإنترنت.');setPlaying(false)}};
-audio.ontimeupdate=()=>{if(audio.duration)$('progress').value=audio.currentTime/audio.duration*100};
-$('progress').oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$('progress').value/100};
+audio.onended=()=>{
+ if(currentTrack+1<tracks.length)playTrack(currentTrack+1);
+ else{setPlaying(false);toast('انتهت التلاوة')}
+};
+audio.onerror=()=>{
+ if(loadedKey){toast('تعذر تحميل بعض الآيات. تحقق من الإنترنت.');setPlaying(false)}
+};
+audio.ontimeupdate=()=>{
+ if(tracks.length&&audio.duration)
+  $('progress').value=(currentTrack+audio.currentTime/audio.duration)/tracks.length*100;
+};
+$('progress').oninput=()=>{
+ if(!tracks.length)return;
+ const f=$('progress').value/100*tracks.length;
+ let t=Math.min(Math.floor(f),tracks.length-1);
+ const frac=f-t;
+ if(t===currentTrack){
+  if(audio.duration)audio.currentTime=audio.duration*frac;
+ }else{
+  currentTrack=t;
+  audio.src=tracks[t];
+  audio.onloadedmetadata=()=>{audio.currentTime=audio.duration*frac;audio.onloadedmetadata=null};
+  audio.play().then(()=>{setPlaying(true);highlight(t,true)}).catch(()=>setPlaying(false));
+ }
+};
 
 $('loadBtn').onclick=()=>loadSurah($('surahSelect').value);
 $('surahSelect').onchange=()=>loadSurah($('surahSelect').value);
@@ -430,7 +496,7 @@ function renderFavorites(){
 }
 $('surahSearch').oninput=e=>renderSurahList(e.target.value.trim());
 
-/* ---------- التنقل بين الصفحات مع انتقال ---------- */
+/* ---------- التنقل بين الصفحات ---------- */
 function showPage(id){
  document.querySelectorAll('main section').forEach(s=>{
   const on=s.id===id;
@@ -443,16 +509,62 @@ function showPage(id){
 }
 document.querySelectorAll('.bottom button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 
-/* ---------- المسبحة ---------- */
-$('countBtn').onclick=()=>{
+/* ---------- المسبحة: الكريات ---------- */
+(function buildBeads(){
+ const box=$('beads');
+ for(let i=0;i<BEADS;i++){
+  const w=document.createElement('div');
+  w.className='bw';
+  w.style.setProperty('--r',(i*360/BEADS)+'deg');
+  w.innerHTML='<i class="bead"></i>';
+  box.appendChild(w);
+ }
+})();
+
+function paintBeads(popIndex=-1){
+ const beads=document.querySelectorAll('.bead');
+ const lit=(count>0&&count%BEADS===0)?BEADS:count%BEADS;
+ beads.forEach((b,i)=>b.classList.toggle('on',i<lit));
+ if(popIndex>=0&&beads[popIndex]){
+  const b=beads[popIndex];
+  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ }
+}
+
+function ripple(e){
+ const btn=$('countBtn');
+ const r=btn.getBoundingClientRect();
+ const x=(e.clientX??(r.left+r.width/2))-r.left;
+ const y=(e.clientY??(r.top+r.height/2))-r.top;
+ const sp=document.createElement('span');
+ sp.className='ripple';
+ sp.style.left=x+'px';sp.style.top=y+'px';
+ btn.appendChild(sp);
+ setTimeout(()=>sp.remove(),650);
+}
+
+$('countBtn').onclick=e=>{
  count++;
- $('count').textContent=count;
  localStorage.setItem('fq_count',count);
+ $('count').textContent=count;
+ const lit=count%BEADS===0?BEADS-1:(count%BEADS)-1;
+ paintBeads(lit<0?BEADS-1:lit);
  const c=$('count');
  c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+ ripple(e);
+ if(count>0&&count%BEADS===0){
+  $('beads').classList.remove('ring-flash');void $('beads').offsetWidth;
+  $('beads').classList.add('ring-flash');
+  toast('تمت دورة كاملة ✨ (33)');
+ }
  if(navigator.vibrate)navigator.vibrate(12);
 };
-$('resetCount').onclick=()=>{count=0;$('count').textContent=count;localStorage.setItem('fq_count',count)};
+$('resetCount').onclick=()=>{
+ count=0;
+ localStorage.setItem('fq_count',count);
+ $('count').textContent=count;
+ paintBeads();
+};
 
 init();
 </script>
